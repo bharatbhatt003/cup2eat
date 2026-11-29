@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CUP2EAT – Eat Your Drink! | Edible Biscuit Cups</title>
+  <meta name="description" content="CUP2EAT makes edible biscuit cups in Chocolate, Vanilla and Elaichi for chai, coffee, ice cream and desserts. Enquire for cafés, events and wholesale.">
+  <meta name="theme-color" content="#1c0f09">
+  <!-- Before launch, change the canonical, og:url and og:image values below to your full https:// address. -->
+  <link rel="canonical" href="/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CUP2EAT">
+  <meta property="og:title" content="CUP2EAT – Eat Your Drink!">
+  <meta property="og:description" content="Why just drink it, when you can eat your cup too? Edible biscuit cups in Chocolate, Vanilla and Elaichi.">
+  <meta property="og:url" content="/">
+  <meta property="og:image" content="/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated render of a CUP2EAT edible biscuit cup filled with coffee">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Organization","name":"CUP2EAT","slogan":"Eat Your Drink!","description":"Edible biscuit cups for chai, coffee, ice cream and desserts.","sameAs":["https://www.instagram.com/cup2eat/"]}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="loader" id="loader" aria-hidden="true">
+    <svg viewBox="0 0 120 120" width="96" height="96">
+      <defs><clipPath id="loaderCup"><path d="M24 44h72L85 100a8 8 0 0 1-8 6H43a8 8 0 0 1-8-6Z"/></clipPath></defs>
+      <g clip-path="url(#loaderCup)"><rect class="loader__fill" x="14" y="44" width="92" height="70"/></g>
+      <path class="loader__line" d="M24 44h72L85 100a8 8 0 0 1-8 6H43a8 8 0 0 1-8-6Z"/>
+      <path class="loader__steam" d="M48 32c-7-8 7-12 0-22M64 32c-7-8 7-12 0-22"/>
+    </svg>
+    <span>Eat your drink</span>
+  </div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="#top" aria-label="CUP2EAT, back to top">
+      <span class="brand__mark" data-logo>CUP<b>2</b>EAT</span>
+      <span class="brand__tag">Eat your drink</span>
+    </a>
+    <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="menu">
+      <span class="visually-hidden">Menu</span><i></i><i></i>
+    </button>
+    <nav class="menu" id="menu" aria-label="Main">
+      <ul>
+        <li><a href="#cups">Our cups</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#business">For business</a></li>
+        <li><a href="#story">Our story</a></li>
+        <li><a href="#gallery">Instagram</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a class="btn btn--gold menu__cta" href="#business-form" data-enquiry="Sample request">Request a sample</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top" aria-labelledby="heroTitle">
+      <div class="hero__sticky">
+        <div class="hero__light" aria-hidden="true"></div>
+        <div class="hero__stage" data-cursor="Drag">
+          <canvas id="heroCanvas" role="img" aria-label="3D illustration of an edible biscuit cup being filled with hot coffee. Drag sideways to rotate."></canvas>
+          <img class="fallback" src="assets/img/hero-fallback.webp" alt="Illustrated edible biscuit cup filled with coffee" width="1000" height="1100" loading="lazy">
+        </div>
+        <div class="hero__copy">
+          <p class="hero__brand">CUP2EAT edible biscuit cups</p>
+          <h1 id="heroTitle" data-split>Why just drink it, when you can <em>eat it?</em></h1>
+          <p class="hero__sub">Meet the edible cup that makes every sip a delicious experience. Sip your favourite beverage, then enjoy the crunch.</p>
+          <div class="actions">
+            <a class="btn btn--gold" href="#cups" data-magnetic>Explore Our Cups</a>
+            <a class="btn btn--ghost" href="#business" data-magnetic>Become a Business Partner</a>
+          </div>
+        </div>
+        <ul class="hero__flavours" aria-label="Choose the hero cup flavour">
+          <li><button type="button" data-hero-flavour="chocolate" aria-pressed="false"><i style="--c:#5a2f1b"></i>Chocolate</button></li>
+          <li><button type="button" data-hero-flavour="vanilla" aria-pressed="true"><i style="--c:#e3b878"></i>Vanilla</button></li>
+          <li><button type="button" data-hero-flavour="elaichi" aria-pressed="false"><i style="--c:#a99a55"></i>Elaichi</button></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="ribbon" aria-hidden="true">
+      <div class="ribbon__track">
+        <span>Pour</span><span>Sip</span><span>Crunch</span><span>Chai</span><span>Coffee</span><span>Ice cream</span><span>Dessert</span>
+        <span>Pour</span><span>Sip</span><span>Crunch</span><span>Chai</span><span>Coffee</span><span>Ice cream</span><span>Dessert</span>
+      </div>
+    </div>
+
+    <!-- PRODUCTS -->
+    <section class="section products" id="cups" aria-labelledby="cupsTitle">
+      <header class="head" data-reveal>
+        <h2 id="cupsTitle">Three flavours.<br>One delicious ending.</h2>
+        <p>Pick the biscuit cup that suits your menu, your mood or your next celebration.</p>
+      </header>
+
+      <div class="cards">
+        <article class="card" data-product="chocolate" data-reveal data-tilt>
+          <div class="card__media"><img src="assets/img/cup-chocolate.webp" alt="3D render of the Chocolate Edible Cup filled with coffee" width="900" height="900" loading="lazy" decoding="async"><span class="card__note">3D render</span></div>
+          <div class="card__body">
+            <h3>Chocolate Edible Cup</h3>
+            <p>A deep, cocoa-toned biscuit cup for people who like their last bite rich.</p>
+            <dl>
+              <div><dt>Capacity</dt><dd data-capacity>Confirm on enquiry</dd></div>
+              <div><dt>Try it with</dt><dd>Coffee, hot chocolate, ice cream</dd></div>
+            </dl>
+            <div class="card__actions">
+              <a class="btn btn--dark" href="#contact" data-enquire="Chocolate Edible Cup">Enquire Now</a>
+              <button class="link" type="button" data-view="chocolate">View in 3D</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-product="vanilla" data-reveal data-tilt>
+          <div class="card__media"><img src="assets/img/cup-vanilla.webp" alt="3D render of the Vanilla Edible Cup holding ice cream" width="900" height="900" loading="lazy" decoding="async"><span class="card__note">3D render</span></div>
+          <div class="card__body">
+            <h3>Vanilla Edible Cup</h3>
+            <p>A golden biscuit cup with a mellow flavour that sits easily beside most sweet treats.</p>
+            <dl>
+              <div><dt>Capacity</dt><dd data-capacity>Confirm on enquiry</dd></div>
+              <div><dt>Try it with</dt><dd>Ice cream, desserts, coffee</dd></div>
+            </dl>
+            <div class="card__actions">
+              <a class="btn btn--dark" href="#contact" data-enquire="Vanilla Edible Cup">Enquire Now</a>
+              <button class="link" type="button" data-view="vanilla">View in 3D</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-product="elaichi" data-reveal data-tilt>
+          <div class="card__media"><img src="assets/img/cup-elaichi.webp" alt="3D render of the Elaichi Edible Cup filled with chai" width="900" height="900" loading="lazy" decoding="async"><span class="card__note">3D render</span></div>
+          <div class="card__body">
+            <h3>Elaichi Edible Cup</h3>
+            <p>The familiar warmth of cardamom, baked into the idea of a chai break.</p>
+            <dl>
+              <div><dt>Capacity</dt><dd data-capacity>Confirm on enquiry</dd></div>
+              <div><dt>Try it with</dt><dd>Chai, milk tea, kulfi-style desserts</dd></div>
+            </dl>
+            <div class="card__actions">
+              <a class="btn btn--dark" href="#contact" data-enquire="Elaichi Edible Cup">Enquire Now</a>
+              <button class="link" type="button" data-view="elaichi">View in 3D</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- FLAVOUR STUDIO -->
+      <div class="studio" id="studio" data-reveal>
+        <div class="studio__stage" data-cursor="Drag">
+          <canvas id="studioCanvas" role="img" aria-label="Interactive 3D preview of the selected cup and filling. Drag, or use the left and right arrow keys, to rotate." tabindex="0"></canvas>
+          <img class="fallback" id="studioFallback" src="assets/img/cup-chocolate.webp" alt="Selected edible cup" width="900" height="900" loading="lazy">
+          <p class="studio__hint">Drag to turn the cup</p>
+        </div>
+        <div class="studio__panel">
+          <h3>Build your cup</h3>
+          <fieldset>
+            <legend>Flavour</legend>
+            <div class="seg">
+              <label><input type="radio" name="s-flavour" value="chocolate" checked><span>Chocolate</span></label>
+              <label><input type="radio" name="s-flavour" value="vanilla"><span>Vanilla</span></label>
+              <label><input type="radio" name="s-flavour" value="elaichi"><span>Elaichi</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Fill it with</legend>
+            <div class="seg">
+              <label><input type="radio" name="s-fill" value="coffee" checked><span>Coffee</span></label>
+              <label><input type="radio" name="s-fill" value="chai"><span>Chai</span></label>
+              <label><input type="radio" name="s-fill" value="icecream"><span>Ice cream</span></label>
+              <label><input type="radio" name="s-fill" value="dessert"><span>Dessert</span></label>
+              <label><input type="radio" name="s-fill" value="none"><span>Empty</span></label>
+            </div>
+          </fieldset>
+          <p class="studio__summary" id="studioSummary" aria-live="polite">Chocolate cup with coffee.</p>
+          <a class="btn btn--gold" href="#contact" id="studioEnquire" data-enquire="Chocolate Edible Cup">Enquire about this cup</a>
+          <p class="fine">Shapes, colours and fillings shown are 3D illustrations. Actual cups may look different.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how" id="how" aria-labelledby="howTitle">
+      <div class="how__sticky">
+        <header class="how__head">
+          <h2 id="howTitle">Pour. Sip. Eat.</h2>
+        </header>
+        <div class="how__stage">
+          <canvas id="howCanvas" role="img" aria-label="Animation: a drink is poured into the cup, sipped, and then the cup is eaten"></canvas>
+          <img class="fallback" src="assets/img/cup-elaichi.webp" alt="Edible cup filled with chai" width="900" height="900" loading="lazy">
+        </div>
+        <ol class="how__steps">
+          <li class="is-active"><button type="button" data-step="0"><span class="how__num">01</span><span class="how__name">Pour</span><span class="how__text">Pour your favourite chai, coffee, or beverage into the edible cup.</span></button></li>
+          <li><button type="button" data-step="1"><span class="how__num">02</span><span class="how__name">Sip</span><span class="how__text">Enjoy your drink in a unique and memorable way.</span></button></li>
+          <li><button type="button" data-step="2"><span class="how__num">03</span><span class="how__name">Eat</span><span class="how__text">Finish your drink and enjoy the delicious biscuit cup.</span></button></li>
+        </ol>
+        <div class="how__progress" aria-hidden="true"><i id="howBar"></i></div>
+      </div>
+    </section>
+
+    <!-- WHY -->
+    <section class="section why" id="why" aria-labelledby="whyTitle">
+      <header class="head" data-reveal>
+        <h2 id="whyTitle">Why choose CUP2EAT?</h2>
+        <p>The cup stops being packaging and becomes part of what you serve.</p>
+      </header>
+      <ul class="why__grid">
+        <li class="why__item why__item--feature" data-reveal>
+          <img src="assets/img/bite.webp" alt="3D render of a biscuit cup with a bite taken out of the rim" width="900" height="900" loading="lazy" decoding="async">
+          <div><h3>A unique edible serving experience</h3><p>Guests drink from it, then eat it. The moment people remember is built into the serve.</p></div>
+        </li>
+        <li class="why__item" data-reveal>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M17 18h.1M30 17h.1M23 25h.1M32 29h.1M18 31h.1"/></svg>
+          <h3>A delicious alternative to conventional cups</h3><p>Made around biscuit, so there is something to enjoy after the last sip.</p>
+        </li>
+        <li class="why__item" data-reveal>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 7a12 12 0 0 0-6 22v5h12v-5A12 12 0 0 0 24 7ZM19 39h10M21 43h6"/></svg>
+          <h3>An innovative food concept</h3><p>One product that is both the serving vessel and the snack.</p>
+        </li>
+        <li class="why__item" data-reveal>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6v9M24 33v9M6 24h9M33 24h9M12 12l6 6M30 30l6 6M36 12l-6 6M18 30l-6 6"/></svg>
+          <h3>An exciting experience for customers</h3><p>It invites a smile, a photo and a conversation at the table.</p>
+        </li>
+        <li class="why__item" data-reveal>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 36h34M10 36a14 14 0 0 1 28 0M24 22v-5M20 15h8"/></svg>
+          <h3>Memorable presentation for cafés and restaurants</h3><p>A signature way to plate beverages, scoops and desserts.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- BUSINESS -->
+    <section class="section business" id="business" aria-labelledby="bizTitle">
+      <header class="head head--light" data-reveal>
+        <h2 id="bizTitle">Make your serving experience unforgettable.</h2>
+        <p>Add CUP2EAT to your menu, counter or event. Tell us who you serve and how many cups you need, and ask about wholesale supply or a sample.</p>
+        <div class="actions">
+          <a class="btn btn--gold" href="#business-form" data-enquiry="Wholesale / bulk order">Send a wholesale enquiry</a>
+          <a class="btn btn--ghost" href="#business-form" data-enquiry="Sample request">Request a sample</a>
+        </div>
+      </header>
+
+      <div class="audience" data-reveal>
+        <h3 id="audTitle">Choose your business</h3>
+        <ul aria-labelledby="audTitle">
+          <li><button type="button" data-audience="Café / coffee shop"><b>Cafés &amp; coffee shops</b><span>A signature serve for your coffee menu</span></button></li>
+          <li><button type="button" data-audience="Tea stall"><b>Tea stalls</b><span>Give the everyday chai a crunchy finish</span></button></li>
+          <li><button type="button" data-audience="Restaurant"><b>Restaurants</b><span>Plate desserts and drinks with a twist</span></button></li>
+          <li><button type="button" data-audience="Hotel"><b>Hotels</b><span>A talking point for lounges and banquets</span></button></li>
+          <li><button type="button" data-audience="Ice cream parlour"><b>Ice cream parlours</b><span>An edible cup for scoops and sundaes</span></button></li>
+          <li><button type="button" data-audience="Wedding planner"><b>Wedding planners</b><span>A memorable counter for celebrations</span></button></li>
+          <li><button type="button" data-audience="Corporate event"><b>Corporate events</b><span>Something guests will mention afterwards</span></button></li>
+          <li><button type="button" data-audience="Food business"><b>Food businesses</b><span>Build a new item around the cup</span></button></li>
+        </ul>
+      </div>
+
+      <div class="partner">
+        <aside class="partner__info" data-reveal>
+          <h3>Partnering with us</h3>
+          <p>To prepare a useful reply, it helps to know:</p>
+          <ul>
+            <li>What you plan to serve in the cup</li>
+            <li>The flavours you want to try</li>
+            <li>Your approximate quantity and how often you need it</li>
+            <li>Your city and the date you need delivery</li>
+          </ul>
+          <p>Ask us for current pricing, cup sizes, minimum order, ingredients, allergens, shelf life, storage and delivery coverage.</p>
+          <button type="button" class="btn btn--ghost" data-wa="Hello CUP2EAT! I would like to ask about wholesale supply for my business.">WhatsApp enquiry</button>
+        </aside>
+
+        <form class="form" id="business-form" data-form="business" novalidate data-reveal>
+          <h3>Bulk order and sample request</h3>
+          <fieldset class="form__full">
+            <legend>I would like</legend>
+            <div class="seg">
+              <label><input type="radio" name="enquiryType" value="Wholesale / bulk order" checked><span>Bulk order</span></label>
+              <label><input type="radio" name="enquiryType" value="Sample request"><span>A sample</span></label>
+            </div>
+          </fieldset>
+          <label class="field"><span>Name</span><input name="name" autocomplete="name" required maxlength="80"></label>
+          <label class="field"><span>Business name</span><input name="business" autocomplete="organization" required maxlength="120"></label>
+          <label class="field"><span>Business type</span>
+            <select name="businessType" required>
+              <option value="">Select one</option>
+              <option>Café / coffee shop</option><option>Tea stall</option><option>Restaurant</option><option>Hotel</option><option>Ice cream parlour</option><option>Wedding planner</option><option>Corporate event</option><option>Food business</option><option>Other</option>
+            </select>
+          </label>
+          <label class="field"><span>City</span><input name="city" autocomplete="address-level2" required maxlength="80"></label>
+          <label class="field"><span>Phone number</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20"></label>
+          <label class="field"><span>Email address <small>(optional)</small></span><input name="email" type="email" autocomplete="email" maxlength="120"></label>
+          <fieldset class="form__full">
+            <legend>Flavours of interest</legend>
+            <div class="seg">
+              <label><input type="checkbox" name="flavours" value="Chocolate"><span>Chocolate</span></label>
+              <label><input type="checkbox" name="flavours" value="Vanilla"><span>Vanilla</span></label>
+              <label><input type="checkbox" name="flavours" value="Elaichi"><span>Elaichi</span></label>
+            </div>
+          </fieldset>
+          <label class="field" data-bulk-only><span>Approximate quantity (cups)</span><input name="quantity" type="number" min="1" inputmode="numeric"></label>
+          <label class="field"><span>Needed by <small>(optional)</small></span><input name="neededBy" type="date"></label>
+          <label class="field form__full"><span>Anything else? <small>(optional)</small></span><textarea name="message" rows="3" maxlength="1500"></textarea></label>
+          <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+          <div class="form__actions form__full">
+            <button class="btn btn--dark" type="submit">Send enquiry</button>
+            <button class="btn btn--wa" type="button" data-form-wa>Send on WhatsApp</button>
+          </div>
+          <p class="form__privacy form__full">We use these details to reply to your enquiry. <a href="privacy.html">Privacy notice</a></p>
+          <div class="form__status form__full" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- STORY -->
+    <section class="section story" id="story" aria-labelledby="storyTitle">
+      <div class="story__art" data-parallax="0.08">
+        <img src="assets/img/story.webp" alt="3D render of three edible biscuit cups in chocolate, vanilla and elaichi" width="1100" height="900" loading="lazy" decoding="async">
+      </div>
+      <div class="story__copy" data-reveal>
+        <h2 id="storyTitle">A small cup.<br>A big idea.</h2>
+        <p class="lead">Why just drink it, when you can eat your cup too?</p>
+        <p>CUP2EAT begins with that one question. A cup is usually the part of a drink nobody thinks about. We make it out of biscuit, so it holds your beverage first and becomes your treat afterwards.</p>
+        <h3>Our purpose</h3>
+        <p>To turn an ordinary chai or coffee break into something people look forward to, share and remember.</p>
+        <h3>Our mission</h3>
+        <p>To make everyday beverage experiences more exciting, at home counters, cafés, kitchens and celebrations alike.</p>
+        <div data-founder></div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="section gallery" id="gallery" aria-labelledby="galleryTitle">
+      <header class="head" data-reveal>
+        <h2 id="galleryTitle">From our world to your feed</h2>
+        <p>Cups, pours, crunches and what happens behind the counter. See the latest on <a href="https://www.instagram.com/cup2eat/" target="_blank" rel="noopener">@cup2eat</a>.</p>
+      </header>
+      <div class="filters" role="group" aria-label="Filter gallery">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="product" aria-pressed="false">Products</button>
+        <button type="button" data-filter="customer" aria-pressed="false">Customers</button>
+        <button type="button" data-filter="reel" aria-pressed="false">Reels &amp; videos</button>
+        <button type="button" data-filter="bts" aria-pressed="false">Behind the scenes</button>
+      </div>
+      <ul class="grid" id="galleryGrid"></ul>
+      <noscript><p class="center"><a href="https://www.instagram.com/cup2eat/">View photos and reels on Instagram</a></p></noscript>
+      <p class="center"><a class="btn btn--dark" href="https://www.instagram.com/cup2eat/" target="_blank" rel="noopener" data-magnetic>Follow us on Instagram</a></p>
+    </section>
+
+    <!-- FEEDBACK -->
+    <section class="section voices" id="reviews" aria-labelledby="voicesTitle">
+      <div class="voices__inner" data-reveal>
+        <h2 id="voicesTitle">How was your last bite?</h2>
+        <p id="voicesIntro">We only publish feedback from real customers. If you have tried a CUP2EAT cup, we would love to hear what you thought.</p>
+        <ul class="quotes" id="quotes"></ul>
+        <div class="actions actions--center">
+          <a class="btn btn--dark" href="#contact" data-enquiry="Feedback">Share your feedback</a>
+          <a class="btn btn--line" href="https://www.instagram.com/cup2eat/" target="_blank" rel="noopener">Visit our Instagram</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact" aria-labelledby="contactTitle">
+      <div class="contact__intro" data-reveal>
+        <h2 id="contactTitle">Let’s talk cups</h2>
+        <p>Questions, orders, events or ideas: send a note and tell us how to reach you.</p>
+        <div class="contact__buttons">
+          <button type="button" class="btn btn--wa" data-wa="Hello CUP2EAT! I have an enquiry.">WhatsApp us</button>
+          <a class="btn btn--ghost" href="https://www.instagram.com/cup2eat/" target="_blank" rel="noopener">Instagram @cup2eat</a>
+        </div>
+        <ul class="contact__list" id="contactList"></ul>
+      </div>
+
+      <form class="form" id="contact-form" data-form="contact" novalidate data-reveal>
+        <label class="field"><span>Name</span><input name="name" autocomplete="name" required maxlength="80"></label>
+        <label class="field"><span>Business name <small>(optional)</small></span><input name="business" autocomplete="organization" maxlength="120"></label>
+        <label class="field"><span>Email address</span><input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+        <label class="field"><span>Phone number</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20"></label>
+        <label class="field form__full"><span>Enquiry type</span>
+          <select name="enquiryType" required>
+            <option value="">Select one</option><option>Product enquiry</option><option>Wholesale / bulk order</option><option>Sample request</option><option>Event order</option><option>Feedback</option><option>Something else</option>
+          </select>
+        </label>
+        <label class="field form__full"><span>Message</span><textarea name="message" rows="4" required maxlength="1500"></textarea></label>
+        <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+        <div class="form__actions form__full">
+          <button class="btn btn--dark" type="submit">Send message</button>
+          <button class="btn btn--wa" type="button" data-form-wa>Send on WhatsApp</button>
+        </div>
+        <p class="form__privacy form__full">We use these details to reply to your enquiry. <a href="privacy.html">Privacy notice</a></p>
+        <div class="form__status form__full" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__big" aria-hidden="true">Eat your drink!</p>
+    <div class="footer__row">
+      <span class="brand__mark">CUP<b>2</b>EAT</span>
+      <nav aria-label="Footer">
+        <a href="#cups">Our cups</a><a href="#business">Wholesale</a><a href="#contact">Contact</a><a href="privacy.html">Privacy</a>
+        <a href="https://www.instagram.com/cup2eat/" target="_blank" rel="noopener">Instagram</a>
+      </nav>
+      <small>© <span data-year>2026</span> CUP2EAT. Product visuals are illustrations.</small>
+    </div>
+  </footer>
+
+  <button type="button" class="fab" id="fab" aria-haspopup="dialog" aria-label="Chat with CUP2EAT on WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4a12 12 0 0 0-10.3 18.1L4 28l6.1-1.6A12 12 0 1 0 16 4Z"/><path d="M11.5 12.5c.5 3.8 4.200 7.500 8 8l1.800-1.900-3-1.5-1.300 1.200c-1.700-.8-3-2.1-3.800-3.8l1.200-1.300-1.500-3Z"/></svg>
+  </button>
+
+  <dialog class="sheet" id="chatSheet" aria-labelledby="sheetTitle">
+    <h2 id="sheetTitle">Message CUP2EAT</h2>
+    <p id="sheetText">Our WhatsApp number is not listed here yet. Copy your message and send it to us on Instagram.</p>
+    <label class="field"><span>Your message</span><textarea id="sheetMessage" rows="5"></textarea></label>
+    <div class="actions">
+      <a class="btn btn--dark" id="sheetGo" href="https://ig.me/m/cup2eat" target="_blank" rel="noopener">Copy and open Instagram</a>
+      <button type="button" class="btn btn--line" id="sheetClose">Close</button>
+    </div>
+    <p class="fine" id="sheetStatus" role="status"></p>
+  </dialog>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Gallery preview">
+    <button type="button" class="lightbox__close" id="lightboxClose" aria-label="Close preview">×</button>
+    <figure><div id="lightboxMedia"></div><figcaption id="lightboxCaption"></figcaption></figure>
+  </dialog>
+
+  <div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
+  <script src="script.js" defer></script>
+</body>
+</html>
