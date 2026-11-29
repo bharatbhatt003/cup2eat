@@ -5,7 +5,6 @@
  */
 window.CUP2EAT = {
   instagram: 'https://www.instagram.com/cup2eat/',
-  instagramDM: 'https://ig.me/m/cup2eat',
 
   // Digits only, with country code, e.g. '91XXXXXXXXXX'. Switches on every WhatsApp button.
   whatsapp: '',
@@ -889,8 +888,7 @@ window.CUP2EAT = {
     menu.classList.toggle('is-open', open);
     nav.classList.toggle('is-open', open);
     document.documentElement.style.overflow = open ? 'hidden' : '';
-    [$('#main'), $('.footer'), $('#fab')].forEach((n) => { n.inert = open; });
-    $('#fab').classList.toggle('is-hidden', open);
+    [$('#main'), $('.footer')].forEach((n) => { if (n) n.inert = open; });
   }
   toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
   menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
@@ -907,8 +905,6 @@ window.CUP2EAT = {
   }), { rootMargin: '-45% 0px -50% 0px' });
   sectionLinks.forEach((_, id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
 
-  /* Keep the floating button clear of the field being typed in. */
-  document.addEventListener('focusin', (e) => $('#fab').classList.toggle('is-hidden', !!e.target.closest('form')));
 
   /* ---------- reveal and scroll ---------- */
   const revealer = new IntersectionObserver((entries) => entries.forEach((e) => {
@@ -924,8 +920,6 @@ window.CUP2EAT = {
   const heroCopy = $('.hero__copy');
   const scrollTasks = [() => {
     nav.classList.toggle('is-solid', scrollY > 30);
-    /* On phones the floating button waits until the hero buttons are out of the way. */
-    $('#fab').classList.toggle('is-away', innerWidth < 700 && scrollY < innerHeight * 0.45);
     const wide = innerWidth >= 900 && !reduced;
     const p = Math.min(1, Math.max(0, scrollY / innerHeight));
     heroCopy.style.transform = wide ? `translateY(${p * -60}px)` : '';
@@ -989,213 +983,118 @@ window.CUP2EAT = {
   window.C2E = { $, $$, ready, reduced, scrollTasks, onScroll };
 })();
 
-/* ==================== FORMS AND WHATSAPP ==================== */
-/* Enquiry forms, WhatsApp hand-off and "Enquire" shortcuts. */
+/* ==================== ORDER ENQUIRY FORM ==================== */
 (function () {
   'use strict';
-  const { $, $$ } = window.C2E;
+  const form = document.getElementById('order-form');
+  if (!form) return;
   const cfg = window.CUP2EAT || {};
-  const number = String(cfg.whatsapp || '').replace(/\D/g, '');
+  const status = form.querySelector('.form__status');
 
-  const LABELS = {
-    enquiryType: 'Enquiry', name: 'Name', business: 'Business', businessType: 'Business type', city: 'City', phone: 'Phone',
-    email: 'Email', flavours: 'Flavours', quantity: 'Quantity (cups)', neededBy: 'Needed by', message: 'Message'
+  const labels = {
+    name: 'Name', phone: 'Phone', email: 'Email', flavour: 'Flavour',
+    quantity: 'Quantity (cups)', city: 'City', neededBy: 'Required by', message: 'Message'
   };
 
-  /* ---------- chat hand-off ---------- */
-  const sheet = $('#chatSheet'), sheetText = $('#sheetMessage'), sheetStatus = $('#sheetStatus');
-  function openChat(message) {
-    if (number) {
-      window.open(`https://wa.me/${number}?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
-      return;
-    }
-    sheetText.value = message;
-    sheetStatus.textContent = '';
-    sheet.showModal();
-  }
-  async function copy(text) {
-    try { await navigator.clipboard.writeText(text); return true; } catch (e) {
-      const area = document.createElement('textarea');
-      area.value = text;
-      (document.querySelector('dialog[open]') || document.body).append(area);
-      area.select();
-      let ok = false;
-      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
-      area.remove();
-      return ok;
-    }
-  }
-  $('#sheetGo').href = cfg.instagramDM || cfg.instagram;
-  $('#sheetGo').addEventListener('click', () => {
-    copy(sheetText.value).then((ok) => {
-      sheetStatus.textContent = ok ? 'Message copied. Paste it into the Instagram chat.' : 'Copy the message above, then paste it into the Instagram chat.';
-    });
-  });
-  $('#sheetClose').addEventListener('click', () => sheet.close());
-  sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); });
-  $$('[data-wa]').forEach((b) => b.addEventListener('click', () => openChat(b.dataset.wa)));
-  $('#fab').addEventListener('click', () => openChat('Hello CUP2EAT! I would like to know more about your edible cups.'));
-
-  /* ---------- form helpers ---------- */
-  function collect(form) {
+  function collect() {
     const data = {};
     new FormData(form).forEach((value, key) => {
       const v = String(value).trim();
-      if (!v) return;
-      data[key] = data[key] ? `${data[key]}, ${v}` : v;
+      if (v && key !== 'website') data[key] = v;
     });
+    data.form = 'order-enquiry';
     return data;
   }
-  const compose = (data) => ['Hello CUP2EAT!', ...Object.keys(LABELS).filter((k) => data[k]).map((k) => `${LABELS[k]}: ${data[k]}`)].join('\n');
 
-  function problem(field) {
-    const v = field.value.trim();
-    if (field.required && !v) return field.tagName === 'SELECT' ? 'Please choose an option.' : 'Please fill this in.';
-    if (field.validity.badInput) return 'Please enter a valid value.';
-    if (!v) return '';
-    if (field.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'Enter an email like name@example.com.';
-    if (field.type === 'tel') {
-      const digits = v.replace(/\D/g, '');
-      if (!/^\+?[\d\s()-]+$/.test(v) || digits.length < 10 || digits.length > 15) return 'Enter a phone number with at least 10 digits.';
-    }
-    if (field.type === 'number' && !(Number(v) >= 1 && Number.isInteger(Number(v)))) return 'Enter a whole number of cups.';
-    if (field.type === 'date' && field.min && v < field.min) return 'Choose today or a later date.';
-    return '';
+  function messageFor(data) {
+    return ['Hello CUP2EAT! I would like to send an order enquiry.',
+      ...Object.keys(labels).filter(key => data[key]).map(key => `${labels[key]}: ${data[key]}`)
+    ].join('\n');
   }
-  function mark(field) {
-    if (!field.name || field.type === 'radio' || field.type === 'checkbox' || field.name === 'website') return true;
-    const text = problem(field);
-    const wrap = field.closest('.field');
-    let note = wrap.querySelector('.field__error');
-    field.setAttribute('aria-invalid', String(!!text));
-    if (text) {
-      if (!note) {
-        note = document.createElement('span');
-        note.className = 'field__error';
-        note.id = `${field.form.dataset.form}-${field.name}-error`;
-        wrap.append(note);
-        field.setAttribute('aria-describedby', note.id);
-      }
-      note.textContent = text;
-    } else if (note) {
-      note.remove();
-      field.removeAttribute('aria-describedby');
-    }
-    return !text;
-  }
-  function validate(form) {
-    const bad = Array.from(form.elements).filter((f) => f.tagName !== 'BUTTON' && f.tagName !== 'FIELDSET' && !mark(f));
-    if (bad.length) bad[0].focus();
-    return !bad.length;
-  }
-  function show(form, state, text, actions) {
-    const box = form.querySelector('.form__status');
+
+  function show(text, state) {
     const p = document.createElement('p');
     p.textContent = text;
-    box.dataset.state = state;
-    box.replaceChildren(p);
-    if (actions) box.append(actions);
-  }
-  /* Offered when the message could not be delivered online. */
-  function fallback(form, message) {
-    const reason = cfg.formEndpoint ? 'the online form could not be reached' : 'online sending is not set up yet';
-    const row = document.createElement('div');
-    row.className = 'actions';
-    const make = (label, cls, run) => {
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'btn ' + cls; b.textContent = label;
-      b.addEventListener('click', () => run(b));
-      row.append(b);
-    };
-    make(number ? 'Send on WhatsApp' : 'Send on Instagram', number ? 'btn--wa' : 'btn--dark', () => openChat(message));
-    make('Copy message', 'btn--line', async (b) => { b.textContent = (await copy(message)) ? 'Copied' : 'Copy not available'; });
-    show(form, 'error', `Your enquiry has not been sent: ${reason}. Your details are still here. Send them another way:`, row);
+    status.dataset.state = state;
+    status.replaceChildren(p);
   }
 
-  async function send(data) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 12000);
+  function validate() {
+    const invalid = Array.from(form.querySelectorAll('input, select, textarea'))
+      .filter(field => field.name !== 'website' && !field.checkValidity());
+    form.querySelectorAll('[aria-invalid="true"]').forEach(field => field.removeAttribute('aria-invalid'));
+    if (invalid.length) {
+      invalid[0].setAttribute('aria-invalid', 'true');
+      invalid[0].focus();
+      invalid[0].reportValidity();
+      return false;
+    }
+    return true;
+  }
+
+  async function copyMessage(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      show('Your enquiry could not be sent automatically because the form endpoint is not connected. The enquiry text has been copied.', 'error');
+    } catch (e) {
+      show('Form submission is not connected yet. Please try again later or contact CUP2EAT through its Instagram profile.', 'error');
+    }
+  }
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!validate()) return;
+    const data = collect();
+    const message = messageFor(data);
+    const submit = form.querySelector('[type="submit"]');
+
+    if (!cfg.formEndpoint) {
+      await copyMessage(message);
+      return;
+    }
+
+    submit.disabled = true;
+    const original = submit.textContent;
+    submit.textContent = 'Sending…';
+    show('Sending your order enquiry…', 'busy');
     try {
       const response = await fetch(cfg.formEndpoint, {
-        method: 'POST', signal: controller.signal,
+        method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(data)
       });
-      const body = await response.json().catch(() => null);
-      if (response.ok && body && body.ok !== false) return { ok: true };
-      return { ok: false, status: response.status, error: body && body.error };
-    } finally { clearTimeout(timer); }
-  }
-
-  $$('form[data-form]').forEach((form) => {
-    const submit = form.querySelector('[type="submit"]');
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (submit.disabled || !validate(form)) return;
-      const data = collect(form);
-      data.form = form.dataset.form;
-      const message = compose(data);
-      if (!cfg.formEndpoint) return fallback(form, message);
-      const label = submit.textContent;
-      submit.disabled = true; submit.textContent = 'Sending…';
-      show(form, 'busy', 'Sending your enquiry…');
-      try {
-        const result = await send(data);
-        if (result.ok) {
-          form.reset(); syncBulk();
-          show(form, 'ok', 'Thank you. Your enquiry has been received.');
-        } else if ((result.status === 422 || result.status === 429) && result.error) {
-          show(form, 'error', result.error);
-        } else fallback(form, message);
-      } catch (err) {
-        fallback(form, message);
-      } finally {
-        submit.disabled = false; submit.textContent = label;
-      }
-    });
-    form.querySelector('[data-form-wa]').addEventListener('click', () => {
-      if (!validate(form)) return;
-      openChat(compose(collect(form)));
-    });
-    form.addEventListener('input', (e) => { if (e.target.getAttribute('aria-invalid') === 'true') mark(e.target); });
-    form.addEventListener('focusout', (e) => { if (e.target.value && e.target.name) mark(e.target); });
+      const result = await response.json().catch(() => null);
+      if (!response.ok || (result && result.ok === false)) throw new Error('Could not submit');
+      form.reset();
+      show('Thank you! Your order enquiry has been received. Our team will contact you.', 'ok');
+    } catch (error) {
+      await copyMessage(message);
+    } finally {
+      submit.disabled = false;
+      submit.textContent = original;
+    }
   });
 
-  /* Sample requests do not need a quantity. */
-  const biz = $('#business-form'), contact = $('#contact-form');
-  function syncBulk() {
-    const sample = biz.elements.enquiryType.value === 'Sample request';
-    const field = biz.querySelector('[data-bulk-only]');
-    field.hidden = sample;
-    field.querySelector('input').disabled = sample;
+  // Set the required-by date to today or later.
+  const date = form.elements.neededBy;
+  if (date) {
+    const now = new Date();
+    date.min = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   }
-  biz.addEventListener('change', (e) => { if (e.target.name === 'enquiryType') syncBulk(); });
-  const today = new Date();
-  biz.elements.neededBy.min = new Date(today - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 
-  /* ---------- shortcuts into the forms ---------- */
-  let autoMessage = '';
-  document.addEventListener('click', (e) => {
-    const product = e.target.closest('[data-enquire]');
+  // Product cards and the 3D studio preselect the relevant flavour.
+  document.addEventListener('click', event => {
+    const product = event.target.closest('[data-enquire]');
     if (product) {
-      const name = product.dataset.enquire;
-      contact.elements.enquiryType.value = 'Product enquiry';
-      const box = contact.elements.message;
-      if (!box.value || box.value === autoMessage) box.value = autoMessage = `I would like to enquire about the ${name}.`;
-      mark(contact.elements.enquiryType); mark(box);
+      const productName = product.dataset.enquire || '';
+      const flavour = productName.toLowerCase().includes('chocolate') ? 'Chocolate'
+        : productName.toLowerCase().includes('vanilla') ? 'Vanilla'
+        : productName.toLowerCase().includes('elaichi') ? 'Elaichi' : '';
+      if (flavour) form.elements.flavour.value = flavour;
     }
-    const kind = e.target.closest('[data-enquiry]');
-    if (kind) {
-      const value = kind.dataset.enquiry;
-      if (kind.getAttribute('href') === '#contact') contact.elements.enquiryType.value = value;
-      else { biz.elements.enquiryType.value = value; syncBulk(); }
-    }
-    const audience = e.target.closest('[data-audience]');
-    if (audience) {
-      $$('[data-audience]').forEach((b) => b.setAttribute('aria-pressed', String(b === audience)));
-      biz.elements.businessType.value = audience.dataset.audience;
-      mark(biz.elements.businessType);
-      biz.scrollIntoView();
+    const enquiry = event.target.closest('[data-enquiry]');
+    if (enquiry && form.elements.message && !form.elements.message.value) {
+      form.elements.message.value = enquiry.dataset.enquiry;
     }
   });
 })();
