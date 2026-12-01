@@ -483,7 +483,7 @@ window.CUP2EAT = {
     let drink = isDrink(liquid) ? liquid : 'coffee';
     const deep = DRINKS[drink].deep.slice(), foam = DRINKS[drink].foam.slice();
 
-    let time = o.still ? 4.2 : 0, auto = 0, drag = 0, dragVel = 0, dragging = false;
+    let time = o.still ? 4.2 : 0, auto = 0, drag = 0, dragVel = 0, dragging = false, dragPitch = 0;
     let visible = true, raf = 0, last = 0, scale = 1, slow = 0, frames = 0, lost = false;
     let width = 1, height = 1;
 
@@ -546,7 +546,8 @@ window.CUP2EAT = {
       const t = Math.tan(fov / 2);
       const dist = Math.max(o.halfH / t, o.halfW / (t * aspect));
       const tgt = [0, o.targetY, 0];
-      const eye = [0, o.targetY + Math.sin(now.pitch) * dist, Math.cos(now.pitch) * dist];
+      const pitch = clamp(now.pitch + dragPitch, -0.2, 1.1);
+      const eye = [0, o.targetY + Math.sin(pitch) * dist, Math.cos(pitch) * dist];
       const V = lookAt(eye, tgt), Pm = perspective(fov, aspect, 0.1, 60);
       const vp = new Float32Array(16);
       for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) vp[c * 4 + r] = Pm[r] * V[c * 4] + Pm[4 + r] * V[c * 4 + 1] + Pm[8 + r] * V[c * 4 + 2] + Pm[12 + r] * V[c * 4 + 3];
@@ -704,11 +705,13 @@ window.CUP2EAT = {
     }
 
     if (o.interactive) {
-      let px = 0;
-      canvas.addEventListener('pointerdown', (e) => { dragging = true; px = e.clientX; dragVel = 0; canvas.setPointerCapture(e.pointerId); wake(); });
+      let px = 0, py = 0;
+      canvas.addEventListener('pointerdown', (e) => { dragging = true; px = e.clientX; py = e.clientY; dragVel = 0; canvas.setPointerCapture(e.pointerId); wake(); });
       canvas.addEventListener('pointermove', (e) => {
         if (!dragging) return;
-        dragVel = (e.clientX - px) * 0.009; drag += dragVel; px = e.clientX; wake();
+        dragVel = (e.clientX - px) * 0.009; drag += dragVel; px = e.clientX;
+        if (o.tiltDrag) dragPitch += (e.clientY - py) * 0.008;
+        py = e.clientY; wake();
       });
       const end = () => { dragging = false; wake(); };
       canvas.addEventListener('pointerup', end);
@@ -1122,7 +1125,7 @@ window.CUP2EAT = {
   const heroCanvas = $('#heroCanvas');
   const hero = window.Cup3D && Cup3D.create(heroCanvas, {
     flavour: 'vanilla', liquid: 'coffee', fill: reduced ? 0.8 : 0.12, pour: reduced ? 1 : 0,
-    halfH: 1.9, halfW: 1.5, targetY: 0.3, pitch: 0.4, interactive: true, auto: 0.24,
+    halfH: 1.9, halfW: 1.5, targetY: 0.3, pitch: 0.4, interactive: true, tiltDrag: true, auto: 0.24,
     crumbs: small ? 15 : 26, dust: small ? 70 : 150
   });
   if (!hero) unsupported(heroCanvas);
