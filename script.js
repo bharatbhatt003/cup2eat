@@ -4,7 +4,7 @@
  * Leave a value empty ('') until it is confirmed: the site hides it or shows a safe fallback.
  */
 window.CUP2EAT = {
-  instagram: 'https://www.instagram.com/cup2eat/',
+  instagram: 'https://www.instagram.com/cupcrunch.in/',
 
   // Digits only, with country code, e.g. '91XXXXXXXXXX'. Switches on every WhatsApp button.
   whatsapp: '',
